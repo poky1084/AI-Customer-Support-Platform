@@ -34,8 +34,6 @@ A production-style, full-stack customer support platform with AI chat, knowledge
 ### 1. Install dependencies
 
 ```bash
-git clone https://github.com/topstar0210/businesses_platform.git
-cd businesses_platform
 npm install
 ```
 
