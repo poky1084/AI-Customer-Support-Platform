@@ -1,0 +1,27 @@
+{
+  "name": "ai-customer-support-platform",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w @acsp/api\" \"npm run dev -w @acsp/web\"",
+    "dev:api": "npm run dev -w @acsp/api",
+    "dev:web": "npm run dev -w @acsp/web",
+    "build": "npm run build -w @acsp/api && npm run build -w @acsp/web",
+    "db:generate": "npm run db:generate -w @acsp/api",
+    "db:migrate": "npm run db:migrate -w @acsp/api",
+    "db:seed": "npm run db:seed -w @acsp/api",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "dependencies": {
+    "@next/swc-win32-x64-msvc": "^16.2.9",
+    "glob": "^13.0.6"
+  }
+}
