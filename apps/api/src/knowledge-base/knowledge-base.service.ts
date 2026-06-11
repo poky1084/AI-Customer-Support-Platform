@@ -101,7 +101,7 @@ export class KnowledgeBaseService {
         1 - (dc.embedding <=> $1::vector) AS similarity
       FROM document_chunks dc
       JOIN documents d ON d.id = dc.document_id
-      WHERE d.team_id = $2::uuid
+      WHERE d.team_id = $2
         AND d.status = 'READY'
         AND dc.embedding IS NOT NULL
       ORDER BY dc.embedding <=> $1::vector
@@ -134,7 +134,7 @@ export class KnowledgeBaseService {
       await this.prisma.$executeRawUnsafe(
         `
         INSERT INTO document_chunks (id, document_id, content, chunk_index, embedding, created_at)
-        VALUES (gen_random_uuid(), $1::uuid, $2, $3, $4::vector, NOW())
+        VALUES (gen_random_uuid()::text, $1, $2, $3, $4::vector, NOW())
         `,
         documentId,
         chunks[i],
