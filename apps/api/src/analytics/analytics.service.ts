@@ -77,7 +77,7 @@ export class AnalyticsService {
       SELECT DATE(m.created_at) AS date, COUNT(*)::bigint AS count
       FROM messages m
       JOIN conversations c ON c.id = m.conversation_id
-      WHERE c.team_id = $1::uuid
+      WHERE c.team_id = $1
         AND m.created_at >= $2
       GROUP BY DATE(m.created_at)
       ORDER BY date ASC

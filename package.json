@@ -22,6 +22,8 @@
   },
   "dependencies": {
     "@next/swc-win32-x64-msvc": "^16.2.9",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
     "glob": "^13.0.6"
   }
 }
